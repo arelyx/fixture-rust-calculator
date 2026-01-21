@@ -124,4 +124,87 @@ mod tests {
         let result = multiply(2.5, 4.0);
         assert!((result - 10.0).abs() < 1e-10);
     }
+
+    // ── Divide tests ───────────────────────────────────────────
+
+    #[test]
+    fn test_divide_positive() {
+        assert_eq!(divide(10.0, 2.0).unwrap(), 5.0);
+    }
+
+    #[test]
+    fn test_divide_negative() {
+        assert_eq!(divide(-10.0, 2.0).unwrap(), -5.0);
+    }
+
+    #[test]
+    fn test_divide_by_one() {
+        assert_eq!(divide(7.0, 1.0).unwrap(), 7.0);
+    }
+
+    #[test]
+    fn test_divide_zero_numerator() {
+        assert_eq!(divide(0.0, 5.0).unwrap(), 0.0);
+    }
+
+    #[test]
+    fn test_divide_floats() {
+        let result = divide(7.0, 2.0).unwrap();
+        assert!((result - 3.5).abs() < 1e-10);
+    }
+
+    #[test]
+    fn test_divide_by_zero() {
+        let result = divide(10.0, 0.0);
+        assert!(result.is_err());
+        assert_eq!(result.unwrap_err(), "cannot divide by zero");
+    }
+
+    #[test]
+    fn test_divide_fractional() {
+        let result = divide(1.0, 3.0).unwrap();
+        assert!((result - 0.333333333333).abs() < 1e-6);
+    }
+
+    // ── Power tests ────────────────────────────────────────────
+
+    #[test]
+    fn test_power_positive() {
+        assert_eq!(power(2.0, 3.0), 8.0);
+    }
+
+    #[test]
+    fn test_power_zero_exp() {
+        assert_eq!(power(5.0, 0.0), 1.0);
+    }
+
+    #[test]
+    fn test_power_one_exp() {
+        assert_eq!(power(5.0, 1.0), 5.0);
+    }
+
+    #[test]
+    fn test_power_square() {
+        assert_eq!(power(7.0, 2.0), 49.0);
+    }
+
+    // ── Modulo tests ───────────────────────────────────────────
+
+    #[test]
+    fn test_modulo_basic() {
+        assert_eq!(modulo(10.0, 3.0).unwrap(), 1.0);
+    }
+
+    #[test]
+    fn test_modulo_negative() {
+        let result = modulo(-10.0, 3.0).unwrap();
+        assert!((result - (-1.0)).abs() < 1e-10);
+    }
+
+    #[test]
+    fn test_modulo_zero_divisor() {
+        let result = modulo(10.0, 0.0);
+        assert!(result.is_err());
+        assert_eq!(result.unwrap_err(), "cannot divide by zero");
+    }
 }
